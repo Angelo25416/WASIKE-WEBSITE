@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FRYZZ — Hot Fries. Fast Delivery. Nairobi.</title>
+<link href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFB800;
+    --deep: #1A0A00;
+    --red: #E63000;
+    --cream: #FFF8EE;
+    --brown: #8B3A00;
+    --smoke: #2D1200;
+    --highlight: #FF6B00;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--deep);
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* CUSTOM CURSOR */
+  .cursor {
+    width: 20px; height: 20px;
+    background: var(--gold);
+    border-radius: 50%;
+    position: fixed;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: transform 0.1s ease, width 0.2s, height 0.2s, background 0.2s;
+    mix-blend-mode: difference;
+  }
+  .cursor.grow { width: 50px; height: 50px; }
+
+  /* NOISE OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 1000;
+    opacity: 0.3;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(26,10,0,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,184,0,0.15);
+  }
+
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+    letter-spacing: 4px;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--red); }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+  .nav-links a {
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--cream);
+    text-decoration: none;
+    position: relative;
+    transition: color 0.2s;
+  }
+  .nav-links a::after {
+    content: '';
+    position: absolute;
+    bottom: -4px; left: 0;
+    width: 0; height: 2px;
+    background: var(--gold);
+    transition: width 0.3s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-links a:hover::after { width: 100%; }
+
+  .nav-cta {
+    background: var(--gold);
+    color: var(--deep) !important;
+    padding: 0.6rem 1.5rem;
+    border-radius: 2px;
+    font-weight: 700 !important;
+  }
+  .nav-cta::after { display: none !important; }
+  .nav-cta:hover { background: var(--highlight) !important; color: #fff !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative;
+    overflow: hidden;
+    padding: 7rem 3rem 3rem;
+  }
+
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(230,48,0,0.18) 0%, transparent 65%),
+                radial-gradient(ellipse at 20% 80%, rgba(255,184,0,0.12) 0%, transparent 50%);
+  }
+
+  .hero-grid-lines {
+    position: absolute; inset: 0;
+    background-image: 
+      linear-gradient(rgba(255,184,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,184,0,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+
+  .hero-content {
+    position: relative; z-index: 2;
+    max-width: 700px;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(255,184,0,0.12);
+    border: 1px solid rgba(255,184,0,0.3);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-badge .dot {
+    width: 8px; height: 8px;
+    background: var(--red);
+    border-radius: 50%;
+    animation: pulse 1.5s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(1.4); }
+  }
+
+  .hero-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(4rem, 10vw, 9rem);
+    line-height: 0.9;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero-title .line-gold { color: var(--gold); display: block; }
+  .hero-title .line-red { color: var(--red); display: block; }
+  .hero-title .line-white { color: var(--cream); display: block; }
+
+  .hero-sub {
+    font-size: 1.15rem;
+    font-weight: 300;
+    color: rgba(255,248,238,0.7);
+    max-width: 450px;
+    line-height: 1.7;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--deep);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    transition: background 0.2s, transform 0.2s;
+  }
+  .btn-primary:hover { background: var(--highlight); transform: translateY(-2px); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--cream);
+    padding: 1rem 2rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1rem;
+    letter-spacing: 1px;
+    border: 1px solid rgba(255,248,238,0.3);
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    transition: border-color 0.2s, color 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-float {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 14rem;
+    animation: floatFry 4s ease-in-out infinite, fadeIn 1s 0.4s ease both;
+    filter: drop-shadow(0 20px 60px rgba(255,184,0,0.2));
+    z-index: 2;
+  }
+
+  @keyframes floatFry {
+    0%, 100% { transform: translateY(-50%) rotate(-5deg); }
+    50% { transform: translateY(calc(-50% - 20px)) rotate(5deg); }
+  }
+
+  .hero-stats {
+    position: absolute;
+    bottom: 3rem; left: 3rem; right: 3rem;
+    display: flex; gap: 3rem;
+    animation: fadeUp 0.7s 0.5s ease both;
+    z-index: 2;
+  }
+
+  .stat {
+    display: flex; flex-direction: column;
+  }
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,248,238,0.5);
+  }
+  .stat-divider {
+    width: 1px;
+    background: rgba(255,248,238,0.1);
+    align-self: stretch;
+  }
+
+  /* ===== MARQUEE ===== */
+  .marquee-section {
+    background: var(--gold);
+    padding: 0.8rem 0;
+    overflow: hidden;
+    position: relative;
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    animation: marquee 20s linear infinite;
+    white-space: nowrap;
+  }
+
+  .marquee-item {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--deep);
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .marquee-item .star { color: var(--red); }
+
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ===== MENU ===== */
+  .menu-section {
+    padding: 6rem 3rem;
+    position: relative;
+  }
+
+  .section-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 1rem;
+  }
+  .section-label::before {
+    content: '';
+    width: 40px; height: 2px;
+    background: var(--gold);
+  }
+
+  .section-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .section-title span { color: var(--gold); }
+
+  .section-sub {
+    font-size: 1rem;
+    color: rgba(255,248,238,0.5);
+    max-width: 400px;
+    line-height: 1.7;
+    margin-bottom: 4rem;
+  }
+
+  .menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+
+  .menu-card {
+    background: var(--smoke);
+    border: 1px solid rgba(255,184,0,0.08);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s, border-color 0.3s;
+    cursor: pointer;
+  }
+  .menu-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,184,0,0.4);
+  }
+
+  .menu-card-emoji {
+    font-size: 6rem;
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(255,107,0,0.1), rgba(255,184,0,0.05));
+    display: block;
+    position: relative;
+    overflow: hidden;
+  }
+  .menu-card-emoji::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,184,0,0.1), transparent);
+  }
+
+  .menu-card-body {
+    padding: 1.5rem;
+  }
+
+  .menu-card-tag {
+    display: inline-block;
+    background: rgba(255,184,0,0.15);
+    color: var(--gold);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    margin-bottom: 0.75rem;
+  }
+  .menu-card-tag.hot { background: rgba(230,48,0,0.15); color: var(--red); }
+
+  .menu-card-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .menu-card-desc {
+    font-size: 0.9rem;
+    color: rgba(255,248,238,0.5);
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .menu-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+  }
+
+  .menu-price {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    color: var(--gold);
+  }
+  .menu-price small {
+    font-size: 1rem;
+    color: rgba(255,248,238,0.4);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+  }
+
+  .add-btn {
+    width: 44px; height: 44px;
+    background: var(--gold);
+    border: none;
+    color: var(--deep);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 8px 100%, 0 calc(100% - 8px));
+    transition: background 0.2s, transform 0.2s;
+    font-weight: bold;
+  }
+  .add-btn:hover { background: var(--highlight); transform: scale(1.1); }
+
+  /* BEST SELLER CARD */
+  .menu-card.featured {
+    grid-column: span 1;
+    background: linear-gradient(135deg, var(--brown) 0%, var(--smoke) 100%);
+    border-color: rgba(255,184,0,0.3);
+  }
+
+  .featured-ribbon {
+    position: absolute;
+    top: 16px; right: -30px;
+    background: var(--red);
+    color: #fff;
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 0.3rem 2.5rem;
+    transform: rotate(45deg);
+  }
+
+  /* ===== HOW IT WORKS ===== */
+  .how-section {
+    padding: 5rem 3rem;
+    background: var(--smoke);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .how-section::before {
+    content: 'HOW';
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 25vw;
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    color: rgba(255,184,0,0.03);
+    pointer-events: none;
+    line-height: 1;
+  }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 50px; left: 12%;
+    right: 12%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--gold) 0, var(--gold) 10px, transparent 10px, transparent 20px);
+    opacity: 0.3;
+  }
+
+  .step {
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 100px; height: 100px;
+    border-radius: 50%;
+    background: var(--deep);
+    border: 2px solid rgba(255,184,0,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--gold);
+    position: relative;
+    transition: border-color 0.3s, background 0.3s;
+  }
+  .step:hover .step-num {
+    border-color: var(--gold);
+    background: rgba(255,184,0,0.1);
+  }
+
+  .step-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .step-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc {
+    font-size: 0.85rem;
+    color: rgba(255,248,238,0.45);
+    line-height: 1.7;
+  }
+
+  /* ===== ORDER SECTION ===== */
+  .order-section {
+    padding: 6rem 3rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .order-form-wrap {
+    background: var(--smoke);
+    padding: 2.5rem;
+    border: 1px solid rgba(255,184,0,0.1);
+    position: relative;
+  }
+
+  .order-form-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 60px; height: 3px;
+    background: var(--gold);
+  }
+
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--cream);
+    margin-bottom: 2rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.2rem;
+  }
+
+  label {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,248,238,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  input, select, textarea {
+    width: 100%;
+    background: rgba(255,248,238,0.04);
+    border: 1px solid rgba(255,248,238,0.1);
+    border-radius: 2px;
+    padding: 0.85rem 1rem;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -webkit-appearance: none;
+  }
+  input:focus, select:focus, textarea:focus {
+    border-color: var(--gold);
+  }
+  input::placeholder, textarea::placeholder { color: rgba(255,248,238,0.2); }
+
+  select option { background: var(--deep); }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .order-summary {
+    background: rgba(255,184,0,0.06);
+    border: 1px dashed rgba(255,184,0,0.2);
+    padding: 1.5rem;
+    margin: 1.5rem 0;
+    border-radius: 2px;
+  }
+
+  .order-summary-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .summary-item {
+    display: flex; justify-content: space-between;
+    font-size: 0.9rem;
+    color: rgba(255,248,238,0.7);
+    padding: 0.3rem 0;
+    border-bottom: 1px solid rgba(255,248,238,0.05);
+  }
+
+  .summary-total {
+    display: flex; justify-content: space-between;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+    border-top: 1px solid rgba(255,184,0,0.3);
+  }
+  .summary-total span { color: var(--gold); font-family: 'Bebas Neue', sans-serif; font-size: 1.4rem; }
+
+  .submit-btn {
+    width: 100%;
+    background: var(--gold);
+    color: var(--deep);
+    padding: 1.1rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: background 0.2s, transform 0.15s;
+    clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+  }
+  .submit-btn:hover { background: var(--highlight); color: #fff; transform: translateY(-2px); }
+
+  /* CONTACT INFO */
+  .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+
+  .contact-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 3rem;
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+  .contact-title span { color: var(--gold); }
+
+  .contact-text {
+    font-size: 1rem;
+    color: rgba(255,248,238,0.55);
+    line-height: 1.8;
+    max-width: 380px;
+  }
+
+  .contact-card {
+    display: flex; align-items: center; gap: 1.2rem;
+    background: var(--smoke);
+    padding: 1.2rem 1.5rem;
+    border-left: 3px solid var(--gold);
+    transition: background 0.2s;
+  }
+  .contact-card:hover { background: rgba(255,184,0,0.06); }
+
+  .contact-icon {
+    font-size: 1.8rem;
+    width: 50px;
+    flex-shrink: 0;
+    text-align: center;
+  }
+
+  .contact-card-label {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .contact-card-val {
+    font-size: 1rem;
+    color: var(--cream);
+    font-weight: 500;
+  }
+
+  .delivery-zone {
+    background: linear-gradient(135deg, rgba(230,48,0,0.15), rgba(255,184,0,0.05));
+    border: 1px solid rgba(230,48,0,0.2);
+    padding: 1.5rem;
+    border-radius: 4px;
+  }
+  .delivery-zone h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 2px;
+    color: var(--red);
+    margin-bottom: 0.8rem;
+  }
+  .zone-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .zone-tag {
+    background: rgba(255,248,238,0.06);
+    border: 1px solid rgba(255,248,238,0.1);
+    padding: 0.3rem 0.8rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    color: rgba(255,248,238,0.6);
+  }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials-section {
+    padding: 5rem 3rem;
+    background: var(--smoke);
+  }
+
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .testimonial-card {
+    background: var(--deep);
+    padding: 2rem;
+    border-radius: 4px;
+    border: 1px solid rgba(255,184,0,0.08);
+    position: relative;
+    transition: transform 0.3s;
+  }
+  .testimonial-card:hover { transform: translateY(-4px); }
+
+  .testimonial-card::before {
+    content: '"';
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 6rem;
+    color: rgba(255,184,0,0.08);
+    position: absolute;
+    top: -10px; left: 1rem;
+    line-height: 1;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .testimonial-text {
+    font-size: 0.95rem;
+    color: rgba(255,248,238,0.65);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+  }
+
+  .testimonial-author {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .author-avatar {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--brown);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    border: 2px solid rgba(255,184,0,0.2);
+  }
+  .author-name {
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--cream);
+  }
+  .author-loc {
+    font-size: 0.75rem;
+    color: rgba(255,248,238,0.35);
+  }
+
+  /* ===== PROMO BANNER ===== */
+  .promo-section {
+    padding: 4rem 3rem;
+    background: var(--gold);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .promo-section::before {
+    content: '🍟';
+    font-size: 20rem;
+    position: absolute;
+    left: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.08;
+  }
+  .promo-section::after {
+    content: '🍟';
+    font-size: 20rem;
+    position: absolute;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0.08;
+  }
+
+  .promo-label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(26,10,0,0.5);
+    margin-bottom: 0.5rem;
+  }
+
+  .promo-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    color: var(--deep);
+    line-height: 1;
+    margin-bottom: 1rem;
+  }
+
+  .promo-sub {
+    font-size: 1.1rem;
+    color: rgba(26,10,0,0.65);
+    margin-bottom: 2rem;
+  }
+
+  .promo-code {
+    display: inline-block;
+    background: var(--deep);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 8px;
+    padding: 0.6rem 2rem;
+    border-radius: 4px;
+    margin-bottom: 2rem;
+  }
+
+  .promo-cta {
+    background: var(--deep);
+    color: var(--gold);
+    padding: 1rem 2.5rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    display: inline-block;
+    text-decoration: none;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+    transition: background 0.2s;
+  }
+  .promo-cta:hover { background: var(--red); color: #fff; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #0D0500;
+    padding: 4rem 3rem 2rem;
+    border-top: 1px solid rgba(255,184,0,0.08);
+  }
+
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 4rem;
+    margin-bottom: 3rem;
+  }
+
+  .footer-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--gold);
+    letter-spacing: 6px;
+    display: block;
+    margin-bottom: 1rem;
+    line-height: 1;
+  }
+  .footer-logo span { color: var(--red); }
+
+  .footer-tagline {
+    font-family: 'Permanent Marker', cursive;
+    color: rgba(255,248,238,0.35);
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-text {
+    font-size: 0.85rem;
+    color: rgba(255,248,238,0.35);
+    line-height: 1.8;
+    max-width: 280px;
+  }
+
+  .footer-col-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    color: var(--cream);
+    margin-bottom: 1.5rem;
+  }
+
+  .footer-links { list-style: none; }
+  .footer-links li { margin-bottom: 0.7rem; }
+  .footer-links a {
+    font-size: 0.85rem;
+    color: rgba(255,248,238,0.4);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,248,238,0.06);
+    padding-top: 2rem;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+
+  .footer-bottom-text {
+    font-size: 0.8rem;
+    color: rgba(255,248,238,0.2);
+  }
+  .footer-bottom-text strong { color: var(--gold); }
+
+  /* TOAST NOTIFICATION */
+  .toast {
+    position: fixed;
+    bottom: 2rem; right: 2rem;
+    background: var(--gold);
+    color: var(--deep);
+    padding: 1rem 1.5rem;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 0.9rem;
+    z-index: 999;
+    transform: translateX(200%);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    display: flex; align-items: center; gap: 0.5rem;
+    max-width: 300px;
+    box-shadow: 0 10px 40px rgba(255,184,0,0.3);
+  }
+  .toast.show { transform: translateX(0); }
+
+  /* CART BADGE */
+  .cart-badge {
+    position: fixed;
+    top: 1.2rem; right: 3rem;
+    z-index: 200;
+    background: var(--red);
+    color: #fff;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    font-size: 0.7rem;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0;
+    transform: scale(0);
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .cart-badge.visible { opacity: 1; transform: scale(1); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SUCCESS STATE */
+  .success-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(26,10,0,0.95);
+    z-index: 500;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+  .success-overlay.show { display: flex; }
+
+  .success-icon { font-size: 6rem; margin-bottom: 1rem; }
+  .success-title {
+    font-family: 'Black Han Sans', sans-serif;
+    font-size: 3rem;
+    color: var(--gold);
+    margin-bottom: 0.5rem;
+  }
+  .success-text {
+    color: rgba(255,248,238,0.6);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.7;
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 6rem 1.5rem 10rem; }
+    .hero-float { font-size: 8rem; opacity: 0.3; }
+    .hero-stats { left: 1.5rem; bottom: 2rem; gap: 1.5rem; flex-wrap: wrap; }
+    .menu-section, .order-section, .testimonials-section, .how-section, .promo-section { padding: 4rem 1.5rem; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; }
+    .steps-grid::before { display: none; }
+    .order-section { grid-template-columns: 1fr; gap: 3rem; }
+    .testimonials-grid { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+    .form-row { grid-template-columns: 1fr; }
+    .cart-badge { right: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+
+<!-- Toast -->
+<div class="toast" id="toast">🍟 Added to your order!</div>
+
+<!-- Cart Badge -->
+<div class="cart-badge" id="cartBadge">0</div>
+
+<!-- Success Overlay -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-icon">🎉</div>
+  <div class="success-title">ORDER PLACED!</div>
+  <div class="success-text">
+    Your hot fries are on the way!<br>
+    Expect delivery in 20–40 minutes.<br>
+    We'll call you to confirm.
+  </div>
+  <a href="#" onclick="document.getElementById('successOverlay').classList.remove('show'); return false;" style="background:var(--gold); color:var(--deep); padding:1rem 2.5rem; font-weight:700; text-decoration:none; clip-path:polygon(0 0,calc(100% - 10px) 0,100% 10px,100% 100%,10px 100%,0 calc(100% - 10px));">BACK TO MENU</a>
+</div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">FRY<span>ZZ</span></a>
+  <ul class="nav-links">
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#order">Order</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#order" class="nav-cta">Order Now →</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-grid-lines"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="dot"></span>
+      Now Delivering in Nairobi
+    </div>
+    <h1 class="hero-title">
+      <span class="line-cream">CRISPY.</span>
+      <span class="line-gold">GOLDEN.</span>
+      <span class="line-red">DELIVERED.</span>
+    </h1>
+    <p class="hero-sub">
+      Nairobi's freshest hot fries — cooked to perfection and delivered to your door. From KSh 50 only.
+    </p>
+    <div class="hero-actions">
+      <a href="#menu" class="btn-primary">🍟 See Our Menu</a>
+      <a href="#order" class="btn-secondary">Place an Order →</a>
+    </div>
+  </div>
+
+  <div class="hero-float">🍟</div>
+
+  <div class="hero-stats">
+    <div class="stat">
+      <span class="stat-num">500+</span>
+      <span class="stat-label">Happy Customers</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">25 min</span>
+      <span class="stat-label">Avg Delivery</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">KSh 50</span>
+      <span class="stat-label">Starting Price</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">4.9★</span>
+      <span class="stat-label">Customer Rating</span>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track">
+    <span class="marquee-item">🍟 HOT & CRISPY <span class="star">★</span></span>
+    <span class="marquee-item">FAST DELIVERY <span class="star">★</span></span>
+    <span class="marquee-item">FRESHLY FRIED <span class="star">★</span></span>
+    <span class="marquee-item">NAIROBI'S BEST <span class="star">★</span></span>
+    <span class="marquee-item">ORDER NOW <span class="star">★</span></span>
+    <span class="marquee-item">🍟 HOT & CRISPY <span class="star">★</span></span>
+    <span class="marquee-item">FAST DELIVERY <span class="star">★</span></span>
+    <span class="marquee-item">FRESHLY FRIED <span class="star">★</span></span>
+    <span class="marquee-item">NAIROBI'S BEST <span class="star">★</span></span>
+    <span class="marquee-item">ORDER NOW <span class="star">★</span></span>
+    <span class="marquee-item">🍟 HOT & CRISPY <span class="star">★</span></span>
+    <span class="marquee-item">FAST DELIVERY <span class="star">★</span></span>
+    <span class="marquee-item">FRESHLY FRIED <span class="star">★</span></span>
+    <span class="marquee-item">NAIROBI'S BEST <span class="star">★</span></span>
+    <span class="marquee-item">ORDER NOW <span class="star">★</span></span>
+  </div>
+</div>
+
+<!-- MENU -->
+<section class="menu-section" id="menu">
+  <div class="section-label">Our Menu</div>
+  <h2 class="section-title reveal">Choose Your <span>Fries</span></h2>
+  <p class="section-sub reveal">Three sizes, one obsession. Pick your portion, we handle the rest.</p>
+
+  <div class="menu-grid">
+
+    <!-- Small -->
+    <div class="menu-card reveal" onclick="addToOrder('Small Fries', 50)">
+      <span class="menu-card-emoji">🍟</span>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Classic</span>
+        <div class="menu-card-name">SMALL FRIES</div>
+        <p class="menu-card-desc">The perfect snack-size portion. Golden, salted, satisfying — great for a solo treat on the go.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">KSh 50 <small>/ serving</small></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addToOrder('Small Fries', 50)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Medium - Featured -->
+    <div class="menu-card featured reveal" onclick="addToOrder('Medium Fries', 70)">
+      <div class="featured-ribbon">BEST SELLER</div>
+      <span class="menu-card-emoji">🍟✨</span>
+      <div class="menu-card-body">
+        <span class="menu-card-tag">Popular</span>
+        <div class="menu-card-name">MEDIUM FRIES</div>
+        <p class="menu-card-desc">The crowd-pleaser. More fries, more flavour. Our most ordered size — crispy edges, fluffy inside.</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">KSh 70 <small>/ serving</small></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addToOrder('Medium Fries', 70)">+</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Large -->
+    <div class="menu-card reveal" onclick="addToOrder('Large Fries', 180)">
+      <span class="menu-card-emoji">🍟🔥</span>
+      <div class="menu-card-body">
+        <span class="menu-card-tag hot">Go Big</span>
+        <div class="menu-card-name">LARGE FRIES</div>
+        <p class="menu-card-desc">For the serious fry lover. A loaded, generous heap of our crispiest fries — built to share (or not).</p>
+        <div class="menu-card-footer">
+          <div class="menu-price">KSh 180 <small>/ serving</small></div>
+          <button class="add-btn" onclick="event.stopPropagation(); addToOrder('Large Fries', 180)">+</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how-section" id="how">
+  <div class="section-label">The Process</div>
+  <h2 class="section-title reveal">How It <span>Works</span></h2>
+  <p class="section-sub reveal">Getting your fries is as easy as 1-2-3-4.</p>
+
+  <div class="steps-grid">
+    <div class="step reveal">
+      <div class="step-num">01</div>
+      <span class="step-icon">📱</span>
+      <div class="step-title">Choose Size</div>
+      <p class="step-desc">Pick your preferred portion — Small, Medium, or Large from our menu above.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">02</div>
+      <span class="step-icon">📝</span>
+      <div class="step-title">Fill Order Form</div>
+      <p class="step-desc">Enter your name, location, and any special instructions in the order form.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">03</div>
+      <span class="step-icon">🍳</span>
+      <div class="step-title">We Fry Fresh</div>
+      <p class="step-desc">We prepare your fries fresh the moment your order comes in. No pre-cooked batches.</p>
+    </div>
+    <div class="step reveal">
+      <div class="step-num">04</div>
+      <span class="step-icon">🛵</span>
+      <div class="step-title">Hot Delivery</div>
+      <p class="step-desc">Your fries arrive at your door, piping hot, within 20–40 minutes of ordering.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ORDER SECTION -->
+<section class="order-section" id="order">
+  <div>
+    <div class="section-label">Place Your Order</div>
+    <h2 class="section-title contact-title reveal">Ready to <span>Order?</span></h2>
+    <p class="contact-text">Fill in the form and we'll have hot fries heading your way in no time. We'll call you to confirm your order and estimate delivery time.</p>
+
+    <br><br>
+
+    <div class="contact-info" id="contact">
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <div>
+          <div class="contact-card-label">Call / WhatsApp</div>
+          <div class="contact-card-val">+254 700 000 000</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">⏰</div>
+        <div>
+          <div class="contact-card-label">Delivery Hours</div>
+          <div class="contact-card-val">9:00 AM – 10:00 PM Daily</div>
+        </div>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">💸</div>
+        <div>
+          <div class="contact-card-label">Payment</div>
+          <div class="contact-card-val">M-Pesa / Cash on Delivery</div>
+        </div>
+      </div>
+
+      <div class="delivery-zone">
+        <h4>📍 Delivery Zones</h4>
+        <div class="zone-tags">
+          <span class="zone-tag">Westlands</span>
+          <span class="zone-tag">CBD</span>
+          <span class="zone-tag">Kilimani</span>
+          <span class="zone-tag">Lavington</span>
+          <span class="zone-tag">Parklands</span>
+          <span class="zone-tag">Ngong Road</span>
+          <span class="zone-tag">South C</span>
+          <span class="zone-tag">Kasarani</span>
+          <span class="zone-tag">Roysambu</span>
+          <span class="zone-tag">+ more areas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="order-form-wrap reveal">
+    <div class="form-title">ORDER FORM</div>
+
+    <div class="form-group">
+      <label>Your Name</label>
+      <input type="text" id="name" placeholder="e.g. Amina Wanjiku" />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Phone Number</label>
+        <input type="tel" id="phone" placeholder="07XX XXX XXX" />
+      </div>
+      <div class="form-group">
+        <label>Delivery Area</label>
+        <input type="text" id="area" placeholder="e.g. Westlands" />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Delivery Address</label>
+      <input type="text" id="address" placeholder="Building name, street, landmark..." />
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Fries Size</label>
+        <select id="size" onchange="updateSummary()">
+          <option value="">-- Select Size --</option>
+          <option value="50">Small Fries — KSh 50</option>
+          <option value="70">Medium Fries — KSh 70</option>
+          <option value="180">Large Fries — KSh 180</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Quantity</label>
+        <select id="qty" onchange="updateSummary()">
+          <option value="1">1</option>
+          <option value="2">2</option>
+          <option value="3">3</option>
+          <option value="4">4</option>
+          <option value="5">5</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>Special Instructions (optional)</label>
+      <textarea id="notes" rows="2" placeholder="Extra salt? No salt? Let us know..."></textarea>
+    </div>
+
+    <div class="form-group">
+      <label>Payment Method</label>
+      <select id="payment">
+        <option value="mpesa">M-Pesa</option>
+        <option value="cash">Cash on Delivery</option>
+      </select>
+    </div>
+
+    <div class="order-summary" id="orderSummary" style="display:none">
+      <div class="order-summary-title">ORDER SUMMARY</div>
+      <div id="summaryContent"></div>
+      <div class="summary-total">
+        <span>Total</span>
+        <span id="summaryTotal">KSh 0</span>
+      </div>
+    </div>
+
+    <button class="submit-btn" onclick="placeOrder()">🍟 PLACE ORDER NOW</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-label">Reviews</div>
+  <h2 class="section-title reveal">What They're <span>Saying</span></h2>
+
+  <div class="testimonials-grid">
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Ordered the large fries on a Friday evening and they arrived hot and ridiculously crispy. Best fries delivery in Nairobi, no debate!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">😊</div>
+        <div>
+          <div class="author-name">Brian Otieno</div>
+          <div class="author-loc">Westlands, Nairobi</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">I order the medium fries almost every day after work. KSh 70 for something this good is a steal. Super fast delivery too — less than 30 mins!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">🙂</div>
+        <div>
+          <div class="author-name">Grace Wambui</div>
+          <div class="author-loc">Kilimani, Nairobi</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card reveal">
+      <div class="stars">★★★★★</div>
+      <p class="testimonial-text">Shared the large fries with my whole family and everyone was impressed. The quality is consistently amazing every single time. Highly recommend!</p>
+      <div class="testimonial-author">
+        <div class="author-avatar">😄</div>
+        <div>
+          <div class="author-name">Kevin Mwangi</div>
+          <div class="author-loc">Kasarani, Nairobi</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROMO BANNER -->
+<section class="promo-section">
+  <p class="promo-label">Limited Time Offer</p>
+  <h2 class="promo-title">FIRST ORDER?<br>GET 10% OFF!</h2>
+  <p class="promo-sub">Use code below at checkout. Valid for new customers only.</p>
+  <div class="promo-code">FRYZZ10</div>
+  <br><br>
+  <a href="#order" class="promo-cta">Order & Save Now →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <span class="footer-logo">FRY<span>ZZ</span></span>
+      <p class="footer-tagline">Hot fries. Fast delivery. Always.</p>
+      <p class="footer-text">Nairobi's favourite fries delivery — cooked fresh, delivered fast. Because you deserve something delicious without leaving the house.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">QUICK LINKS</div>
+      <ul class="footer-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#how">How It Works</a></li>
+        <li><a href="#order">Order Now</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">CONTACT</div>
+      <ul class="footer-links">
+        <li><a href="tel:+254700000000">📞 +254 700 000 000</a></li>
+        <li><a href="#">💬 WhatsApp Us</a></li>
+        <li><a href="#">📍 Nairobi, Kenya</a></li>
+        <li><a href="#">⏰ 9AM – 10PM Daily</a></li>
+        <li><a href="#">📧 hello@fryzz.co.ke</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <span class="footer-bottom-text">© 2025 <strong>FRYZZ</strong>. All rights reserved. Nairobi, Kenya.</span>
+    <span class="footer-bottom-text">Made with 🍟 and lots of 🔥</span>
+  </div>
+</footer>
+
+<script>
+  // CURSOR
+  const cursor = document.getElementById('cursor');
+  document.addEventListener('mousemove', e => {
+    cursor.style.left = e.clientX + 'px';
+    cursor.style.top = e.clientY + 'px';
+  });
+  document.querySelectorAll('a, button, .menu-card').forEach(el => {
+    el.addEventListener('mouseenter', () => cursor.classList.add('grow'));
+    el.addEventListener('mouseleave', () => cursor.classList.remove('grow'));
+  });
+
+  // SCROLL REVEAL
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), 100 * (Array.from(reveals).indexOf(entry.target) % 4));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+
+  // CART STATE
+  let cartCount = 0;
+  let cartItems = [];
+
+  function addToOrder(name, price) {
+    cartCount++;
+    const badge = document.getElementById('cartBadge');
+    badge.textContent = cartCount;
+    badge.classList.add('visible');
+
+    // Auto-select in form
+    const sel = document.getElementById('size');
+    for (let opt of sel.options) {
+      if (opt.value == price) { opt.selected = true; break; }
+    }
+    updateSummary();
+
+    showToast(`🍟 ${name} added!`);
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 2800);
+  }
+
+  function updateSummary() {
+    const size = document.getElementById('size');
+    const qty = parseInt(document.getElementById('qty').value);
+    const price = parseInt(size.value);
+    const summary = document.getElementById('orderSummary');
+    const content = document.getElementById('summaryContent');
+    const total = document.getElementById('summaryTotal');
+
+    if (!price) { summary.style.display = 'none'; return; }
+
+    const label = size.options[size.selectedIndex].text.split('—')[0].trim();
+    const lineTotal = price * qty;
+
+    content.innerHTML = `
+      <div class="summary-item">
+        <span>${label} × ${qty}</span>
+        <span>KSh ${lineTotal}</span>
+      </div>
+      <div class="summary-item">
+        <span>Delivery Fee</span>
+        <span style="color:var(--gold)">FREE</span>
+      </div>
+    `;
+    total.textContent = `KSh ${lineTotal}`;
+    summary.style.display = 'block';
+  }
+
+  function placeOrder() {
+    const name = document.getElementById('name').value.trim();
+    const phone = document.getElementById('phone').value.trim();
+    const area = document.getElementById('area').value.trim();
+    const address = document.getElementById('address').value.trim();
+    const size = document.getElementById('size').value;
+
+    if (!name || !phone || !area || !address || !size) {
+      showToast('⚠️ Please fill in all required fields!');
+      return;
+    }
+
+    document.getElementById('successOverlay').classList.add('show');
+    cartCount = 0;
+    document.getElementById('cartBadge').classList.remove('visible');
+  }
+</script>
+</body>
+</html>
